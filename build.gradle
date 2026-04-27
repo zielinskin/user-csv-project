@@ -2,7 +2,7 @@ plugins {
     id 'org.springframework.boot' version '3.5.0' apply false
 }
 
-group 'zielinskin.spring-boot-e2e-example'
+group 'zielinskin.user-csv-project'
 
 version '1.0'
 
@@ -20,7 +20,7 @@ subprojects {
         }
     }
 
-    group 'zielinskin.spring-boot-e2e-example'
+    group 'zielinskin.user-csv-project'
 
     version project.parent.version
 
