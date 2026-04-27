@@ -1,7 +1,10 @@
 package zielinskin.common.web;
 
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 import zielinskin.common.logic.CrudService;
 
 import java.util.List;
@@ -27,7 +30,9 @@ public abstract class AbstractCrudController<V, ID, S extends CrudService<V, ID>
     @GetMapping("/{id}")
     public V get(@PathVariable("id") ID id) {
         return service.get(id)
-                .orElseThrow(NoSuchElementException::new);
+                .orElseThrow(() ->
+                        new ResponseStatusException(HttpStatus.NOT_FOUND,
+                                id.toString()));
     }
 
     @DeleteMapping("/{id}")

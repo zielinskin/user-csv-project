@@ -4,21 +4,21 @@ reload();
 
 
     function reload() {
-        const studentsContainer = $("#students");
-        studentsContainer.html("");
+        const container = $("#users");
+        container.html("");
 
         $.ajax({
-      url: "students",
+      url: "users",
       method: 'GET',
       dataType: 'json',
       complete: content => {
 
-    content.responseJSON.forEach(student => {
-    let row = $(`<div>${student.name} : ${student.grade}</div>`)
+    content.responseJSON.forEach(user => {
+    let row = $(`<div>${user.firstName} ${user.lastName} : ${user.profession}</div>`)
     let button = $("<button>Delete</button>");
     button.click(function() {
         $.ajax({
-      url: `students/${student.id}`,
+      url: `users/${user.id}`,
       method: 'DELETE',
       complete: function() {
       reload();
@@ -30,7 +30,7 @@ reload();
       );
 
       row.append(button);
-      studentsContainer.append(row);
+      container.append(row);
     }
     );
 

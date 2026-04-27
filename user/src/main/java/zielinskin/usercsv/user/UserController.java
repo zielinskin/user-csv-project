@@ -9,6 +9,7 @@ import zielinskin.common.web.AbstractCrudController;
 import zielinskin.usercsv.api.User;
 import zielinskin.usercsv.api.UserService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -19,7 +20,12 @@ class UserController extends AbstractCrudController<User, Integer, UserService> 
     }
 
     @GetMapping("/professions/{profession}")
-    public List<User> getByProfession(@PathVariable String profession) {
+    public List<User> getByProfession(@PathVariable("profession") String profession) {
+        return service.getByProfession(profession);
+    }
 
+    @GetMapping("/dateCreated/{start}/{end}")
+    public List<User> getByDateCreatedBetween(@PathVariable("start") LocalDate start, @PathVariable("end") LocalDate end) {
+        return service.getByDateRange(start, end);
     }
 }
