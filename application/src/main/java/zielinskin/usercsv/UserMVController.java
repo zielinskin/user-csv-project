@@ -1,9 +1,8 @@
-package zielinskin.usercsv.web;
+package zielinskin.usercsv;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
-import zielinskin.usercsv.api.UserService;
 
 @Controller
 public class UserMVController {
@@ -16,7 +15,7 @@ public class UserMVController {
     @RequestMapping("/user")
     public ModelAndView viewPastas(ModelAndView model) {
         model.setViewName("user");
-        model.addObject("users", userService.get());
+        model.addObject("users", userService.getAll());
         return model;
     }
 }
