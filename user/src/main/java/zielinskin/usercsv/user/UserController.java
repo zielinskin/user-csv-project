@@ -6,8 +6,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import zielinskin.common.web.AbstractCrudController;
-import zielinskin.usercsv.api.User;
-import zielinskin.usercsv.api.UserService;
 
 import java.time.LocalDate;
 import java.util.List;

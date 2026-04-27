@@ -3,13 +3,10 @@ package zielinskin.usercsv.user;
 import org.springframework.stereotype.Service;
 import zielinskin.common.logic.AbstractCrudService;
 import zielinskin.common.logic.BiMapper;
-import zielinskin.usercsv.api.User;
-import zielinskin.usercsv.api.UserService;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 @Service
 class UserServiceImpl extends AbstractCrudService<UserEntity, User, Integer, UserRepository> implements UserService {

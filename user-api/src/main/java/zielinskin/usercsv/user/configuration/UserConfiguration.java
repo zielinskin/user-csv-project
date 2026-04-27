@@ -1,4 +1,4 @@
-package zielinskin.usercsv.api.configuration;
+package zielinskin.usercsv.user.configuration;
 
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;

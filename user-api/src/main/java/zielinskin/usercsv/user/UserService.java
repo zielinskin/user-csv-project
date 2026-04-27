@@ -1,4 +1,4 @@
-package zielinskin.usercsv.api;
+package zielinskin.usercsv.user;
 
 import zielinskin.common.logic.CrudService;
 

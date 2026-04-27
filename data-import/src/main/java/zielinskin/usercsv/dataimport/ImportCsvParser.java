@@ -1,10 +1,9 @@
 package zielinskin.usercsv.dataimport;
 
 import org.springframework.stereotype.Component;
-import zielinskin.usercsv.api.User;
+import zielinskin.usercsv.user.User;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 

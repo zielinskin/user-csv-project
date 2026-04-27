@@ -1,7 +1,6 @@
-package zielinskin.usercsv.api;
+package zielinskin.usercsv.user;
 
 import java.time.LocalDate;
-import java.util.Set;
 
 public record User(Integer id,
                    String firstName,

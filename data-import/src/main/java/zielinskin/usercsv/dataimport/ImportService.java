@@ -2,8 +2,8 @@ package zielinskin.usercsv.dataimport;
 
 
 import org.springframework.stereotype.Service;
-import zielinskin.usercsv.api.User;
-import zielinskin.usercsv.api.UserService;
+import zielinskin.usercsv.user.User;
+import zielinskin.usercsv.user.UserService;
 
 import java.util.List;
 

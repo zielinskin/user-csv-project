@@ -1,7 +1,7 @@
 package zielinskin.usercsv.dataimport;
 
 import org.junit.jupiter.api.Test;
-import zielinskin.usercsv.api.User;
+import zielinskin.usercsv.user.User;
 
 import java.time.LocalDate;
 import java.util.List;
