@@ -9,10 +9,9 @@ import java.util.List;
 
 @Component
 class ImportCsvParser {
-    private final static DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
     public List<User> parseCsv(String csv) {
-        List<String> lines = Arrays.asList(csv.split("\r\n"));
+        List<String> lines = Arrays.asList(csv.replaceAll("\r", "").split("\n"));
         return lines.stream()
                 .skip(1)
                 .map(line ->
@@ -27,7 +26,7 @@ class ImportCsvParser {
                 inputs[2],
                 inputs[3],
                 inputs[4],
-                LocalDate.parse(inputs[5], DATE_TIME_FORMATTER),
+                LocalDate.parse(inputs[5]),
                 inputs[6],
                 inputs[7]);
     }
