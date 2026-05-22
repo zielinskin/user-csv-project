@@ -9,7 +9,7 @@ dependencies {
     // implementation project(":security")
 
     //open api
-    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0"
+    implementation("org.springdoc:springdoc-openapi-starter-webflux-ui:3.0.3")
 
     //jsp
     //todo: why can't this be a providedRuntime or runtimeOnly?

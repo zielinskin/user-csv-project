@@ -3,6 +3,8 @@ package zielinskin.usercsv;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 import java.io.InputStream;
 import java.time.LocalDate;
@@ -23,32 +25,31 @@ class UserService {
         }
     }
 
-    public User getById(Integer id) {
-        return USERS.stream()
+    public Mono<User> getById(Integer id) {
+
+        return Mono.just(USERS.stream()
                 .filter(user ->
                         Objects.equals(user.id(), id))
                 .findFirst()
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)));
     }
 
-    public List<User> getAll() {
-        return new ArrayList<>(USERS);
+    public Flux<User> getAll() {
+        return Flux.fromIterable(USERS);
     }
 
-    public List<User> getByProfession(String profession) {
-        return USERS.stream()
+    public Flux<User> getByProfession(String profession) {
+        return Flux.fromStream(USERS.stream()
                 .filter(user ->
-                        Objects.equals(user.profession(), profession))
-                .toList();
+                        Objects.equals(user.profession(), profession)));
     }
 
-    public List<User> getByDateRange(LocalDate start, LocalDate end) {
-        return USERS.stream()
+    public Flux<User> getByDateRange(LocalDate start, LocalDate end) {
+        return Flux.fromStream(USERS.stream()
                 .filter(user ->
                         Optional.ofNullable(user.dateCreated())
                                 .map(dateCreated ->
                                         dateCreated.isBefore(end) && dateCreated.isAfter(start))
-                                .orElse(false))
-                .toList();
+                                .orElse(false)));
     }
 }
